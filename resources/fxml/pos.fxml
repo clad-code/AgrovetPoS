@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ke.pos.fx.PosController" prefWidth="1150" prefHeight="700">
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="12" bottom="6" left="12"/>
+            </padding>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label fx:id="userLabel" style="-fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="backOfficeButton" text="Back office" onAction="#onBackOffice"/>
+                <Button fx:id="syncButton" text="Sync with head office" onAction="#onSync"/>
+                <Button text="Log out" onAction="#onLogout"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Search by name, SKU or category" HBox.hgrow="ALWAYS"
+                           onAction="#onSearch"/>
+                <Button fx:id="searchButton" text="Search" onAction="#onSearch"/>
+                <ProgressIndicator fx:id="progress" prefWidth="24" prefHeight="24" visible="false"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <SplitPane dividerPositions="0.55">
+            <VBox spacing="6">
+                <padding>
+                    <Insets top="6" right="6" bottom="6" left="12"/>
+                </padding>
+                <Label text="Products" style="-fx-font-weight: bold;"/>
+                <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="pNameCol" text="Product" prefWidth="210"/>
+                        <TableColumn fx:id="pCategoryCol" text="Category" prefWidth="100"/>
+                        <TableColumn fx:id="pPriceCol" text="Price" prefWidth="100"/>
+                        <TableColumn fx:id="pStockCol" text="Stock" prefWidth="60"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label text="Quantity:"/>
+                    <TextField fx:id="qtyField" text="1" prefColumnCount="5"/>
+                    <Button fx:id="addButton" text="Add to cart" onAction="#onAddToCart"/>
+                    <Label fx:id="qtyError" wrapText="true" style="-fx-text-fill: #c62828;"/>
+                </HBox>
+            </VBox>
+            <VBox spacing="6">
+                <padding>
+                    <Insets top="6" right="12" bottom="6" left="6"/>
+                </padding>
+                <Label text="Cart" style="-fx-font-weight: bold;"/>
+                <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="cNameCol" text="Item" prefWidth="170"/>
+                        <TableColumn fx:id="cQtyCol" text="Qty" prefWidth="50"/>
+                        <TableColumn fx:id="cPriceCol" text="Price" prefWidth="90"/>
+                        <TableColumn fx:id="cTotalCol" text="Total" prefWidth="100"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Button text="Remove selected" onAction="#onRemoveFromCart"/>
+                    <Button text="Clear cart" onAction="#onClearCart"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+    <bottom>
+        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #f2f2f2;">
+            <padding>
+                <Insets top="10" right="12" bottom="10" left="12"/>
+            </padding>
+            <Label text="Total:" style="-fx-font-size: 16px;"/>
+            <Label fx:id="totalLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="paymentBox"/>
+            <TextField fx:id="tenderedField" promptText="Cash tendered (KES)" prefWidth="170"/>
+            <TextField fx:id="mpesaField" promptText="M-Pesa ref (10 chars)" prefWidth="170"/>
+            <Label fx:id="changeLabel" style="-fx-font-weight: bold;"/>
+            <Button fx:id="checkoutButton" text="Checkout" defaultButton="false" onAction="#onCheckout"
+                    style="-fx-font-size: 15px; -fx-base: #2e7d32;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
